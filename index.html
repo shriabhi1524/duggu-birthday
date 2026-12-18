@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Moments — Sonali (Duggu) & Harsh Singh</title>
+  <link rel="stylesheet" href="./style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- audio फ़ोल्डर की फाइलें -->
+  <audio id="bgMusic" src="./audio/gana.mpeg" loop preload="auto"></audio>
+  <audio id="voiceNote" src="./audio/sound.mp4" preload="auto"></audio>
+
+  <!-- PIN (2419) + Double Door Lock Screen -->
+  <div class="lock-screen" id="lockScreen">
+    <div class="door door-left"></div>
+    <div class="door door-right"></div>
+
+    <div class="lock-card" id="lockCard">
+      <div class="lock-icon">🔒</div>
+      <h2>Our Secret Love Book</h2>
+      <p>दरवाज़ा खोलने के लिए 4-डिजिट PIN डालो</p>
+      <input
+        type="password"
+        id="pinInput"
+        maxlength="4"
+        inputmode="numeric"
+        placeholder="• • • •"
+        autocomplete="off"
+      />
+      <button class="primary-btn" id="unlockBtn">Unlock &amp; Open Door 🚪</button>
+      <p class="pin-error" id="pinError"></p>
+    </div>
+  </div>
+
+  <!-- ऊपर का हेडर -->
+  <header class="topbar">
+    <div class="brand">❤️ <span id="coupleNames">Sonali (Duggu) &amp; Harsh Singh</span></div>
+    <button id="musicToggle" class="music-btn">🎵 Play Song</button>
+  </header>
+
+  <!-- बुक कंटेनर -->
+  <main class="book-wrapper">
+    <div class="book">
+
+      <!-- PAGE 1: कवर और काउंटडाउन -->
+      <section class="page active" id="page-0">
+        <p class="eyebrow" id="occasionText">HAPPY BIRTHDAY</p>
+        <h1 class="hero-title" id="headlineText">I Love You and Happy Birthday My Dear Duggu!</h1>
+        <p class="signature">— <span id="senderName">Harsh Singh</span></p>
+
+        <div class="timers">
+          <div class="timer-card">
+            <small>Birthday Countdown</small>
+            <div id="bdayTimer" class="timer-val">00d : 00h : 00m : 00s</div>
+          </div>
+          <div class="timer-card">
+            <small>Together Since</small>
+            <div id="togetherTimer" class="timer-val">0y : 0m : 0d</div>
+          </div>
+        </div>
+
+        <button class="primary-btn" onclick="openBook()">Open Love Book 📖</button>
+      </section>
+
+      <!-- PAGE 2: Bow & Arrow एनिमेशन -->
+      <section class="page" id="page-1">
+        <p class="eyebrow">PAGE 2 · CUPID SHOT</p>
+        <h2>Shoot the Arrow 🏹</h2>
+        <p class="sub">नीचे बटन दबाकर तीर चलाएं और छुपे हुए मैसेज को देखें।</p>
+
+        <div class="cupid-stage">
+          <div class="bow">🏹</div>
+          <div class="arrow" id="cupidArrow">💘</div>
+          <div class="target-heart" id="targetHeart">❤️</div>
+        </div>
+
+        <button class="primary-btn" id="shootBtn">Shoot Arrow</button>
+        <div class="secret-box hidden" id="cupidSecret"></div>
+      </section>
+
+      <!-- PAGE 3: 3x3 फोटो पज़ल -->
+      <section class="page" id="page-2">
+        <p class="eyebrow">PAGE 3 · PHOTO PUZZLE</p>
+        <h2>Complete Our Photo 🧩</h2>
+        <p class="sub">किसी भी 2 टुकड़ों पर क्लिक करके उन्हें आपस में बदलें और फ़ोटो पूरी करें।</p>
+
+        <div class="puzzle-grid" id="puzzleGrid"></div>
+
+        <button class="ghost-btn" id="shuffleBtn">Shuffle Again</button>
+        <div class="secret-box hidden" id="puzzleSecret"></div>
+      </section>
+
+      <!-- PAGE 4: फोटो गैलरी -->
+      <section class="page" id="page-3">
+        <p class="eyebrow">PAGE 4 · MEMORIES</p>
+        <h2>Our Favorite Photos 📸</h2>
+        <div class="gallery" id="photoGallery"></div>
+      </section>
+
+      <!-- PAGE 5: वॉइस नोट (Auto-Ducking के साथ) -->
+      <section class="page" id="page-4">
+        <p class="eyebrow">PAGE 5 · VOICE NOTE</p>
+        <h2>A Message In My Voice 🎙️</h2>
+        <p class="sub">जब यह वॉइस नोट चलेगा, तो बैकग्राउंड गाना अपने आप धीमा हो जाएगा और खत्म होते ही फिर नॉर्मल हो जाएगा।</p>
+
+        <div class="voice-card">
+          <button class="voice-btn" id="voicePlayBtn">▶ Play Voice Note</button>
+          <div class="voice-progress-wrap">
+            <div class="voice-progress" id="voiceProgress"></div>
+          </div>
+          <small id="voiceTime">0:00 / 0:00</small>
+          <p class="audio-status" id="audioStatus"></p>
+        </div>
+      </section>
+
+      <!-- PAGE 6: लेटर और सेलेक्ट करने वाले वादे -->
+      <section class="page" id="page-5">
+        <p class="eyebrow">PAGE 6 · FOR YOU</p>
+        <h2>My Letter &amp; Promises 💌</h2>
+        <p class="letter-text" id="letterText"></p>
+
+        <div class="promise-header">
+          <span>Promises Sealed:</span>
+          <strong id="promiseCount">0 / 0</strong>
+        </div>
+
+        <div class="promises" id="promisesList"></div>
+        <div class="secret-box hidden" id="promiseDoneBox">All promises sealed forever! 💖</div>
+
+        <button class="primary-btn" onclick="goToPage(0)">Read Again ↻</button>
+      </section>
+
+    </div>
+
+    <!-- पेज पलटने के बटन -->
+    <div class="nav-controls">
+      <button id="prevBtn" class="nav-btn">← Previous</button>
+      <span id="pageIndicator">Page 1 / 6</span>
+      <button id="nextBtn" class="nav-btn">Next →</button>
+    </div>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>

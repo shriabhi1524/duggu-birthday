@@ -1,0 +1,468 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fff0f4 0%, #fce7ef 50%, #f8dce8 100%);
+  color: #3a1f2d;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Lock Screen & Double Doors */
+.lock-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.door {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(135deg, #4b1530 0%, #8f2250 100%);
+  transition: transform 0.95s cubic-bezier(0.77, 0, 0.175, 1);
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.35);
+}
+
+.door-left {
+  left: 0;
+  border-right: 2px solid rgba(255, 215, 230, 0.45);
+}
+
+.door-right {
+  right: 0;
+  border-left: 2px solid rgba(255, 215, 230, 0.45);
+}
+
+.lock-screen.open .door-left {
+  transform: translateX(-100%);
+}
+
+.lock-screen.open .door-right {
+  transform: translateX(100%);
+}
+
+.lock-card {
+  position: relative;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.96);
+  padding: 32px 26px;
+  border-radius: 22px;
+  width: 90%;
+  max-width: 340px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.lock-screen.open .lock-card {
+  opacity: 0;
+  transform: scale(0.92);
+  pointer-events: none;
+}
+
+.lock-icon {
+  font-size: 2.2rem;
+}
+
+.lock-card p {
+  font-size: 0.88rem;
+  color: #6b4759;
+}
+
+#pinInput {
+  text-align: center;
+  font-size: 1.5rem;
+  letter-spacing: 8px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 2px solid #f0b6cc;
+  outline: none;
+  color: #8f2250;
+  font-weight: 600;
+}
+
+#pinInput:focus {
+  border-color: #d14d82;
+}
+
+.pin-error {
+  color: #c62828 !important;
+  font-size: 0.82rem !important;
+  min-height: 18px;
+}
+
+/* Header */
+.topbar {
+  width: 100%;
+  max-width: 860px;
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  font-weight: 600;
+  color: #b8336a;
+}
+
+.music-btn {
+  background: #fff;
+  border: 1px solid #f0b6cc;
+  color: #b8336a;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+/* Book */
+.book-wrapper {
+  width: 100%;
+  max-width: 820px;
+  padding: 6px 16px 28px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.book {
+  position: relative;
+  min-height: 500px;
+  background: #fffdfd;
+  border-radius: 24px;
+  box-shadow: 0 20px 50px rgba(154, 42, 92, 0.14);
+  padding: 30px 24px;
+}
+
+.page {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 15px;
+  animation: pageFlip 0.4s ease;
+}
+
+.page.active {
+  display: flex;
+}
+
+@keyframes pageFlip {
+  from {
+    opacity: 0;
+    transform: translateX(26px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.eyebrow {
+  font-size: 0.78rem;
+  letter-spacing: 2px;
+  color: #d14d82;
+  font-weight: 600;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+  color: #3a1f2d;
+}
+
+.hero-title {
+  font-size: clamp(1.9rem, 4vw, 2.7rem);
+  line-height: 1.2;
+}
+
+.signature {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: #c23f76;
+  font-size: 1.15rem;
+}
+
+.sub {
+  max-width: 520px;
+  font-size: 0.9rem;
+  color: #6b4759;
+}
+
+.timers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+  margin: 6px 0;
+}
+
+.timer-card {
+  background: #fff3f7;
+  border: 1px solid #f7cfe0;
+  padding: 12px 18px;
+  border-radius: 14px;
+  min-width: 210px;
+}
+
+.timer-val {
+  font-weight: 600;
+  color: #b8336a;
+  margin-top: 4px;
+}
+
+.primary-btn, .voice-btn {
+  background: #d14d82;
+  color: #fff;
+  border: none;
+  padding: 11px 24px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.primary-btn:hover, .voice-btn:hover {
+  background: #b8336a;
+  transform: translateY(-1px);
+}
+
+.ghost-btn, .nav-btn {
+  background: #fff;
+  border: 1px solid #eab3c9;
+  color: #9e2d5d;
+  padding: 9px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.nav-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.nav-controls {
+  margin-top: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Cupid Animation */
+.cupid-stage {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  height: 110px;
+  background: #fff5f8;
+  border-radius: 18px;
+  border: 1px dashed #f0b6cc;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  overflow: hidden;
+  font-size: 2.2rem;
+}
+
+.arrow {
+  position: absolute;
+  left: 65px;
+  opacity: 0;
+  transition: transform 0.75s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s;
+}
+
+.arrow.shoot {
+  opacity: 1;
+  transform: translateX(270px);
+}
+
+.target-heart.hit {
+  animation: pulseHit 0.5s ease;
+}
+
+@keyframes pulseHit {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.45); }
+}
+
+.secret-box {
+  background: #fff0f6;
+  border: 1px solid #f4bdd3;
+  padding: 12px 18px;
+  border-radius: 14px;
+  color: #8f2250;
+  font-weight: 500;
+  max-width: 460px;
+}
+
+.hidden {
+  display: none;
+}
+
+/* 3x3 Photo Puzzle */
+.puzzle-grid {
+  width: 288px;
+  height: 288px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  background: #f5d2df;
+  padding: 4px;
+  border-radius: 12px;
+}
+
+.puzzle-tile {
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  cursor: pointer;
+  background-color: #ffe3ee;
+  background-size: 300% 300%;
+  background-repeat: no-repeat;
+  transition: transform 0.15s ease, outline 0.15s ease;
+}
+
+.puzzle-tile.selected {
+  outline: 3px solid #d14d82;
+  transform: scale(0.95);
+}
+
+/* Gallery */
+.gallery {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+@media (max-width: 560px) {
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+}
+
+.photo-card {
+  background: #fff;
+  border: 1px solid #f3d2df;
+  border-radius: 14px;
+  overflow: hidden;
+  padding-bottom: 10px;
+}
+
+.photo-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+  background: #fff0f5;
+}
+
+.photo-card p {
+  font-size: 0.85rem;
+  color: #5b384a;
+  padding: 8px 10px 0;
+}
+
+/* Voice Card */
+.voice-card {
+  width: 100%;
+  max-width: 420px;
+  background: #fff3f7;
+  border: 1px solid #f4bdd3;
+  border-radius: 18px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.voice-progress-wrap {
+  width: 100%;
+  height: 8px;
+  background: #f3d2df;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.voice-progress {
+  height: 100%;
+  width: 0%;
+  background: #d14d82;
+}
+
+.audio-status {
+  font-size: 0.8rem;
+  color: #b8336a;
+  min-height: 16px;
+}
+
+/* Letter & Selectable Promises */
+.letter-text {
+  max-width: 560px;
+  line-height: 1.7;
+  color: #4a2a3b;
+  font-size: 0.94rem;
+}
+
+.promise-header {
+  font-size: 0.9rem;
+  color: #9e2d5d;
+  background: #ffeaf2;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.promises {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  text-align: left;
+}
+
+.promise-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff5f8;
+  border: 1px solid #f4c6d9;
+  padding: 11px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.promise-item.checked {
+  background: #ffe3ef;
+  border-color: #d14d82;
+  color: #7c1842;
+}
+
+.promise-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #d14d82;
+  cursor: pointer;
+}
