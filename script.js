@@ -8,7 +8,7 @@ const CONFIG = {
   occasion: "HAPPY BIRTHDAY",
   headline: "I Love You and Happy Birthday My Dear Duggu!",
   birthDate: "2026-12-19",
-  startDate: "2023-11-01",
+  startDate: "2025-11-12",
   cupidSecret: "Shot straight through my heart — forever yours, Duggu! 💘",
   puzzleSecret: "You always complete my world. Happy Birthday Duggu! 🎉",
   letter: "हर दिन तुम्हारे साथ बिताना मेरी सबसे अच्छी याद है, डुग्गू। चाहे कैसी भी परिस्थिति हो, हम हमेशा साथ रहेंगे। जन्मदिन की ढेर सारी शुभकामनाएँ!",
